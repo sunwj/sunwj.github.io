@@ -51,11 +51,12 @@
 
 ## 添加论文
 
-`content/publications.json` 包含 Preprints、Journals、Conferences 三组，各组 `items` 数组的顺序就是页面显示顺序。复制一条论文记录并修改以下字段：
+`content/publications.json` 包含 Preprints 和 Published Papers 两组，期刊和会议论文都放在 Published Papers。每组按 `date` 从新到旧显示。日期可填写 `YYYY`、`YYYY-MM` 或 `YYYY-MM-DD`，相同日期沿用文件中的顺序。复制一条论文记录并修改以下字段：
 
 ```json
 {
   "title": "New paper title",
+  "date": "2026-12-01",
   "authors": "Ce Wang, <u>Wanjie Sun*</u>",
   "venue": "Journal name (<b>Abbreviation</b>), 2026.",
   "image": "files/imgs/papers/new-paper.jpg",

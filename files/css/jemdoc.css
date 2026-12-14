@@ -133,3 +133,5 @@ h4 { font-size: 15px; font-weight: 600; line-height: 1.55; margin: -3px 0 8px; }
   .portrait-frame { position: absolute; width: 88px; right: 0; top: 44px; margin: 0; }
   .profile .affiliation { margin-top: 28px; }
 }
+
+.publication:not(:has(> img)) { grid-template-columns: minmax(0, 1fr); }

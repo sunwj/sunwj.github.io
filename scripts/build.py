@@ -28,7 +28,7 @@ def render_publications(data):
     output = []
     for group in data['groups']:
         output.append(f'<h3>{escape(group["title"])}</h3>')
-        for paper in group['items']:
+        for paper in sorted(group['items'], key=lambda item: item.get('date', ''), reverse=True):
             size = paper.get('image_size', {'width': 145})
             dimension = ' '.join(f'{key}="{int(value)}"' for key, value in size.items()
                                  if key in ('width', 'height'))
@@ -37,8 +37,11 @@ def render_publications(data):
             bibtex = inspect.cleandoc(paper.get('bibtex', ''))
             details = (f'<details class="bibtex"><summary>BibTeX</summary><pre>{escape(bibtex)}</pre></details>'
                        if bibtex else '')
+            thumbnail = ''
+            if paper.get('image'):
+                thumbnail = f'<img src="{escape(paper['image'])}" {dimension} alt="Illustration for {escape(paper['title'])}" loading="lazy" />'
             output.append(f'''<article class="publication">
-<img src="{escape(paper['image'])}" {dimension} alt="Illustration for {escape(paper['title'])}" loading="lazy" />
+{thumbnail}
 <div class="paper-copy"><h4>{escape(paper['title'])}</h4>
 <p class="paper-authors">{paper['authors']}</p>
 <p class="paper-venue">{paper['venue']}</p>
